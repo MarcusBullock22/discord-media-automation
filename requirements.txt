@@ -1,0 +1,2 @@
+discord.py>=2,<3
+b2sdk>=2,<3
