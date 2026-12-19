@@ -8,4 +8,24 @@ A small Discord bot that matches chat triggers to public Backblaze B2 folders. I
 | MeowMale | FemBoy |
 | Uwu | uwu |
 
-Use Python 3.11+ and run `python -m pip install -r requirements.txt`. Enable the message content intent for the Discord application. Grant only the channel permissions it needs. Supply DISCORD_TOKEN, B2_KEY_ID, B2_APPLICATION_KEY and B2_BUCKET in the process environment. Use a read-only bucket key and only media intended for public sharing. Start with `python bot.py`.
+
+## Local run
+
+From the repository root in a Python 3.11+ virtual environment:
+
+```sh
+python -m pip install -r requirements.txt
+python bot.py
+```
+
+## Configuration
+
+The Discord application needs Message Content Intent and permission to read and post in the selected channels. The bot uses these environment variables.
+
+| Variable | Purpose |
+| --- | --- |
+| `DISCORD_TOKEN` | Discord bot authentication |
+| `B2_KEY_ID` and `B2_APPLICATION_KEY` | Read-only credentials for the media bucket |
+| `B2_BUCKET` | Bucket containing public images |
+
+The bot responds while the process is running. Media URLs are public.
