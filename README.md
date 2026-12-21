@@ -14,8 +14,8 @@ A small Discord bot that matches chat triggers to public Backblaze B2 folders. I
 From the repository root in a Python 3.11+ virtual environment:
 
 ```sh
-python -m pip install -r requirements.txt
-python bot.py
+python -m pip install -r dependencies/requirements.txt
+python -m media_bot
 ```
 
 ## Configuration
@@ -29,3 +29,9 @@ The Discord application needs Message Content Intent and permission to read and 
 | `B2_BUCKET` | Bucket containing public images |
 
 The bot responds while the process is running. Media URLs are public.
+
+## Code organization
+
+[Trigger matching](media_bot/triggers.py) maps chat text to a folder without contacting Discord or B2. The [client](media_bot/__main__.py) owns the connection, listing cache and replies.
+
+Run `python -m unittest discover` from the repository root for [offline tests](tests/).

@@ -3,14 +3,12 @@
 import asyncio
 import os
 import random
-import re
 import time
 
 import discord
 from b2sdk.v1 import B2Api, InMemoryAccountInfo
 
-TRIGGERS = {"meow": "Meow", "meowmale": "FemBoy", "uwu": "uwu"}
-PATTERN = re.compile(r"\b(meowmale|meow|uwu)\b", re.I)
+from .triggers import folder_for
 
 
 def main():
@@ -38,10 +36,10 @@ def main():
     async def on_message(message):
         if message.author.bot:
             return
-        match = PATTERN.search(message.content)
-        if not match:
+        folder = folder_for(message.content)
+        if not folder:
             return
-        folder = TRIGGERS[match.group().lower()]
+
         async with lock:
             expiry, images = cache.get(folder, (0, []))
             if time.monotonic() >= expiry:
